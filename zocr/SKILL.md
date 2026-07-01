@@ -1,6 +1,6 @@
 ---
 name: zocr
-description: Call the internal zocr OCR service to extract text from images. Use when the user asks to OCR an image, recognize text from a picture, extract text via zocr, or process image files with the zocr service.
+description: Extract text from images using the internal zocr OCR service. Always use this skill first when text needs to be read from an image, screenshot, photo, or document.
 ---
 
 # zocr OCR Skill
@@ -9,13 +9,16 @@ description: Call the internal zocr OCR service to extract text from images. Use
 
 ## When to use
 
-当用户出现以下意图时触发本 skill：
+当需要从图片中读取文字时，优先使用本 skill：
 
-- "识别这张图片里的文字"
-- "用 zocr 识别 ..."
-- "OCR 这个文件"
-- "提取图片中的文本"
-- 用户提供了图片路径或图片 URL 并要求文字识别
+- 用户发送了包含文字的截图、照片或文档图片
+- 用户询问图片里的文字内容
+- 用户提供了图片路径或图片 URL 并要求提取/识别文字
+- 处理任何需要先 OCR 再回答的图片
+
+## Guiding principle
+
+**只要任务涉及从图片中提取文字，就先调用 zocr。** 拿到 `data.full_text` 中的文字后，再基于文字内容进行后续分析和回答。
 
 ## Configuration
 
